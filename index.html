@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FontPreview - 字体预览</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:-apple-system,'Segoe UI',sans-serif;background:#0f172a;color:#e2e8f0;min-height:100vh;}
+.app{max-width:900px;margin:0 auto;padding:20px;}
+.header{text-align:center;margin-bottom:20px;}
+.header h1{font-size:1.5em;} .header h1 span{color:#6366f1;}
+.controls{display:flex;gap:12px;margin-bottom:20px;flex-wrap:wrap;}
+.controls input,.controls select{flex:1;min-width:200px;background:#1e293b;border:1px solid #334155;border-radius:8px;color:#e2e8f0;padding:12px;font-size:14px;}
+.preview-area{background:#1e293b;border-radius:12px;padding:30px;margin-bottom:20px;}
+.preview-text{font-size:48px;text-align:center;margin-bottom:20px;word-break:break-all;}
+.preview-sample{font-size:24px;text-align:center;color:#94a3b8;}
+.fonts-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;}
+.font-card{background:#1e293b;border-radius:12px;padding:20px;}
+.font-name{font-size:14px;color:#64748b;margin-bottom:12px;}
+.font-preview{font-size:32px;word-break:break-all;}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="header"><h1>Font<span>Preview</span></h1></div>
+  
+  <div class="controls">
+    <input type="text" id="text" value="Hello 世界" oninput="update()">
+    <select id="size" onchange="update()">
+      <option value="24">24px</option>
+      <option value="32">32px</option>
+      <option value="48" selected>48px</option>
+      <option value="64">64px</option>
+      <option value="72">72px</option>
+    </select>
+    <select id="weight" onchange="update()">
+      <option value="400">Regular</option>
+      <option value="500">Medium</option>
+      <option value="600">Semibold</option>
+      <option value="700" selected>Bold</option>
+    </select>
+  </div>
+  
+  <div class="preview-area">
+    <div class="preview-text" id="preview-text">Hello 世界</div>
+    <div class="preview-sample">ABCDEFGHIJKLM NOPQRSTUVWXYZ<br>abcdefghijklm nopqrstuvwxyz<br>0123456789 !@#$%^&*()</div>
+  </div>
+  
+  <div class="fonts-grid" id="fonts-grid"></div>
+</div>
+
+<script>
+const fonts = [
+  { name: 'System UI', family: 'system-ui' },
+  { name: 'Arial', family: 'Arial, sans-serif' },
+  { name: 'Georgia', family: 'Georgia, serif' },
+  { name: 'Times New Roman', family: '"Times New Roman", serif' },
+  { name: 'Courier New', family: '"Courier New", monospace' },
+  { name: 'Verdana', family: 'Verdana, sans-serif' },
+  { name: 'Trebuchet MS', family: '"Trebuchet MS", sans-serif' },
+  { name: 'Palatino', family: 'Palatino, serif' }
+];
+
+function update() {
+  const text = document.getElementById('text').value || 'Hello 世界';
+  const size = document.getElementById('size').value;
+  const weight = document.getElementById('weight').value;
+  
+  const preview = document.getElementById('preview-text');
+  preview.textContent = text;
+  preview.style.fontSize = size + 'px';
+  preview.style.fontWeight = weight;
+  
+  document.getElementById('fonts-grid').innerHTML = fonts.map(f => `
+    <div class="font-card">
+      <div class="font-name">${f.name}</div>
+      <div class="font-preview" style="font-family:${f.family};font-size:${size}px;font-weight:${weight}">${text}</div>
+    </div>
+  `).join('');
+}
+
+update();
+</script>
+</body>
+</html>
